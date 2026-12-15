@@ -298,7 +298,7 @@ void CSEngineDoc::OnScriptLoad()
 	if ( index >= 0 )  // there is a directory separator
 	{
 		char path[MAX_PATH + 1];
-		strncpy(path,LPCSTR(fname), index );
+		strncpy_s(path, LPCSTR(fname), index);
 		path[index] = '\0';
 
 		BOOL bRet = SetCurrentDirectory( path ); 

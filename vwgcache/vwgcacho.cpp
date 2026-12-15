@@ -239,7 +239,7 @@ STDMETHODIMP CVWGeometryCacheObject::LoadGeometry(BSTR bstrGeometry, IVWFrame **
 		}
 		
 		// get extension
-		_splitpath(strFinalPath, NULL, NULL, NULL, szExt );
+		_splitpath_s(strFinalPath, NULL, 0, NULL, 0, NULL, 0, szExt, _countof(szExt));
 		
 		// Now, create the VWFrame for this geometry which will be returned to the caller.
 		if (FAILED(hr = m_pWorld->CreateObjectPropertyExt(CLSID_VWFrame, NULL, (IObjectProperty**)&pvwfCached)))
@@ -635,7 +635,7 @@ void CVWGeometryCacheObject::DeleteFrame(IVWFrame *pvwFrame)
 				continue;
 			// Cancel download.
 			char buff[20];
-			ltoa((DWORD)pTexture,buff,10);
+			_ltoa_s((DWORD)pTexture, buff, 10);
 			m_pInternetFileManager->FileDLDone(CComBSTR(CString(buff)));
 			// Cleanup the FacesForTexture list since it will now never be used.
 			for (pos2 = plistFacesForTexture->GetHeadPosition(); pos2 != NULL;)

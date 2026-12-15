@@ -16,7 +16,7 @@ Vector2::PrintASCII(FILE *fd) const
 BOOL
 Vector2::ParseASCII(FILE *fd) 
 {
-	return (fscanf(fd, "%f %f", &x, &y) == EOF);
+	return (fscanf_s(fd, "%f %f", &x, &y) == EOF);
 }
 
 BOOL
@@ -28,7 +28,7 @@ Vector3::PrintASCII(FILE *fd) const
 BOOL
 Vector3::ParseASCII(FILE *fd) 
 {
-	return (fscanf(fd, "%f %f %f", &x, &y, &z) == EOF);
+	return (fscanf_s(fd, "%f %f %f", &x, &y, &z) == EOF);
 }
 
 
@@ -41,7 +41,7 @@ CoVector2::PrintASCII(FILE *fd) const
 BOOL
 CoVector2::ParseASCII(FILE *fd) 
 {
-	return (fscanf(fd, "%f %f", &x, &y) == EOF);
+	return (fscanf_s(fd, "%f %f", &x, &y) == EOF);
 }
 
 
@@ -54,7 +54,7 @@ CoVector3::PrintASCII(FILE *fd) const
 BOOL
 CoVector3::ParseASCII(FILE *fd) 
 {
-	return (fscanf(fd, "%f %f %f", &x, &y, &z) == EOF);
+	return (fscanf_s(fd, "%f %f %f", &x, &y, &z) == EOF);
 }
 
 

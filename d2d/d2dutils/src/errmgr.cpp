@@ -127,7 +127,7 @@ ErrMgr::ComposeSubStrings(char *pErrBuf, int nBufSize, const char *szFacName,
 		return 0;
 	}
 
-	nBytesLast = _snprintf(pErrBuf, nBytesLeft, "%s%s: %s", szFacName, szMsgType, szSysErr);
+	nBytesLast = _snprintf_s(pErrBuf, nBytesLeft + 1, _TRUNCATE, "%s%s: %s", szFacName, szMsgType, szSysErr);
 
 	if (nBytesLast >= 0) {
 		nBytesLeft -= nBytesLast;
@@ -136,10 +136,10 @@ ErrMgr::ComposeSubStrings(char *pErrBuf, int nBufSize, const char *szFacName,
 		// append the user's message to the error, if it exists
 		if (szMsgFmt && szMsgFmt[0]) {
 			if (szSysErr[0]) {
-				strcpy(pErrBuf + nBytesTotal, "\n\r\t- ");
+				memcpy(pErrBuf + nBytesTotal, "\n\r\t- ", 5);
 				nBytesTotal += 5;
 			}
-			nBytesLast =_vsnprintf(pErrBuf + nBytesTotal, nBytesLeft, szMsgFmt, pArgs);
+			nBytesLast = _vsnprintf_s(pErrBuf + nBytesTotal, nBytesLeft + 1, _TRUNCATE, szMsgFmt, pArgs);
 			nBytesTotal += (nBytesLast < 0 ? nBytesLeft : nBytesLast);
 		}
 	} else {
@@ -156,14 +156,14 @@ ErrMgr::ComposeSubStrings(char *pErrBuf, int nBufSize, const char *szFacName,
 const char *
 ErrMgr::UnkErrNumToString(HRESULT hr)
 {
-	sprintf(gs_szUnkNumBuf + gs_nUnkNumBufOffset, "%08lx", hr);
+	sprintf_s(gs_szUnkNumBuf + gs_nUnkNumBufOffset, sizeof(gs_szUnkNumBuf) - gs_nUnkNumBufOffset, "%08lx", hr);
 	return gs_szUnkNumBuf;
 }
 
 const char *
 ErrMgr::FacUnknownErrToString(HRESULT hr)
 {
-	sprintf(gs_szUnkFacBuf + gs_nUnkFacBufOffset, "%08lx", hr);
+	sprintf_s(gs_szUnkFacBuf + gs_nUnkFacBufOffset, sizeof(gs_szUnkFacBuf) - gs_nUnkFacBufOffset, "%08lx", hr);
 	return gs_szUnkFacBuf;
 }
 

@@ -1888,9 +1888,9 @@ SCODE CVWRenderViewCtrl::ToolEvent(long nEvent, LPDISPATCH pObject, LPCTSTR bstr
 
 			pToolEventInfo->nEventNum = nEvent;
 			pToolEventInfo->pObject = pObject; 
-			strcpy(pToolEventInfo->szStr1, bstr1);
-			strcpy(pToolEventInfo->szStr2, bstr2);
-			strcpy(pToolEventInfo->szStr3, bstr3);
+			strncpy_s(pToolEventInfo->szStr1, bstr1, _TRUNCATE);
+			strncpy_s(pToolEventInfo->szStr2, bstr2, _TRUNCATE);
+			strncpy_s(pToolEventInfo->szStr3, bstr3, _TRUNCATE);
 
 			//SendNotifyMessage(WM_FIRETOOLEVENT, (WPARAM) pToolEventInfo, 0);
 			PostMessage(WM_FIRETOOLEVENT, (WPARAM) pToolEventInfo, 0);

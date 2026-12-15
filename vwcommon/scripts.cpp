@@ -12,6 +12,7 @@
 #include <Memory.h>
 #include <OleCtl.h>
 #include <winnls.h>
+#include <share.h>
 #include <Objsafe.h>
 
 // ActiveX Scripting related headers
@@ -861,7 +862,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 	char dir[_MAX_DIR];
 	char ext[_MAX_EXT];
 	char fname[_MAX_FNAME];
-   _splitpath( LPCSTR(pszFileName), drive, dir,fname,ext);
+   _splitpath_s( LPCSTR(pszFileName), drive, dir, fname, ext);
 
 
 	// Find the length of the file
@@ -886,7 +887,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 
 	// Open & read the file
 	m_clineOffset = nOffset;
-	pfile = fopen(pszFileName, "rb");
+	pfile = _fsopen(pszFileName, "rb", _SH_DENYNO);
 	if (!pfile)
 	{
 		m_ERROR = E_FILE_IO;
@@ -946,7 +947,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 			char ifname[_MAX_FNAME];
 			CString strFile = pszArg;
 
-			_splitpath( pszArg,idrive, idir, ifname, iext );
+			_splitpath_s( pszArg, idrive, idir, ifname, iext );
 			// Separate absolute from relative path names
 			// Fully qualified path name
 			if (( strlen(idrive) > 0 ) ||
@@ -958,9 +959,9 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 			else // relative path
 			{
 				char full[_MAX_PATH], part[_MAX_PATH];
-				strcpy(part,drive);
-				strcat(part,dir);
-				strcat(part,pszArg);
+				strncpy_s(part, drive, _TRUNCATE);
+				strncat_s(part, dir, _TRUNCATE);
+				strncat_s(part, pszArg, _TRUNCATE);
 
 				if( _fullpath( full, part, _MAX_PATH ) != NULL )
 				{
@@ -1148,7 +1149,7 @@ HRESULT CScriptSite::ShowActions()
 
 		pdisp->QueryInterface(IID_ITypeInfo, (void**) &ptinfo);
 
-		FILE * fout = fopen("actions.txt","wt");
+		FILE * fout = _fsopen("actions.txt", "wt", _SH_DENYNO);
 
 		if ((pdisp->GetTypeInfo(0,LOCALE_SYSTEM_DEFAULT, &ptinfo) == S_OK) && ptinfo && fout)
 		{	

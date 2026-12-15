@@ -614,7 +614,7 @@ void CServerV2App::OnFileOpen()
 	strSelectedFile = OpenFileName.lpstrFile;
 
 	//ExtractDirectory.
-	_splitpath(strSelectedFile, drive, dir, fname, ext);
+	_splitpath_s(strSelectedFile, drive, dir, fname, ext);
 	
 	//ascertain that the directory is the same.
 	returnedDirectory = CString(drive)+CString(dir);
@@ -905,7 +905,7 @@ void SaveLogHelper(CDocument * pDoc, CString cstrDefaultFileName)
 		Path = Path.Left(Path.GetLength()-1);
 
 		//Seed with the name of the world
-		strcpy(szFileName,(LPCTSTR)cstrDefaultFileName);
+		strncpy_s(szFileName, (LPCTSTR)cstrDefaultFileName, _TRUNCATE);
 
 		pApp=(CServerV2App *)AfxGetApp();
 
@@ -945,7 +945,7 @@ void SaveLogHelper(CDocument * pDoc, CString cstrDefaultFileName)
 		strSelectedFile = OpenFileName.lpstrFile;
 
 		//ExtractDirectory.
-		_splitpath(strSelectedFile, drive, dir, fname, ext);
+		_splitpath_s(strSelectedFile, drive, dir, fname, ext);
 
 		// Open the File
 		hFile = CreateFile(

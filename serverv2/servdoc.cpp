@@ -605,7 +605,7 @@ void CServerV2Doc::OnFileSaveworldas()
 	strSelectedFile = OpenFileName.lpstrFile;
 
 	//ExtractDirectory.
-	_splitpath(strSelectedFile, drive, dir, fname, ext);
+	_splitpath_s(strSelectedFile, drive, dir, fname, ext);
 	
 	//ascertain that the directory is the same.
 	returnedDirectory = CString(drive)+CString(dir);
@@ -759,7 +759,7 @@ void CServerV2Doc::OnFileExportworldas()
 	strSelectedFile = OpenFileName.lpstrFile;
 
 	//ExtractDirectory.
-	_splitpath(strSelectedFile, drive, dir, fname, ext);
+	_splitpath_s(strSelectedFile, drive, dir, fname, ext);
 	
 	//ascertain that the extension is the same.
 	returnedExt = CString(ext);

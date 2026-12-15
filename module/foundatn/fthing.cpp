@@ -460,7 +460,7 @@ STDMETHODIMP CFoundationExemplars::ThngOnDropFile(long x, long y, BSTR bstrFilen
 	CComBSTR bstrDestname;
 	char szFName[_MAX_FNAME];
 	char szExt[_MAX_EXT];
-	_splitpath(strFilename, NULL, NULL, szFName, szExt);
+	_splitpath_s(strFilename, NULL, 0, NULL, 0, szFName, _countof(szFName), szExt, _countof(szExt));
 	bstrDestname = szFName;
 	bstrDestname.Append(szExt);
 

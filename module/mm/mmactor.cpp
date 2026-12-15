@@ -387,8 +387,8 @@ STDMETHODIMP CMultimediaExemplarObject::ActorPlayAnimation(BSTR bstrAnimFile)
     while (animFile.ReadString(line)) {
         line.TrimLeft(); line.TrimRight();
         if (line.IsEmpty() || line[0] == '#') {
-            if (line.Find("fps:") >= 0) sscanf((LPCSTR)line + line.Find("fps:") + 4, "%d", &fps);
-            if (line.Find("frames:") >= 0) sscanf((LPCSTR)line + line.Find("frames:") + 7, "%d", &numFrames);
+            if (line.Find("fps:") >= 0) sscanf_s((LPCSTR)line + line.Find("fps:") + 4, "%d", &fps);
+            if (line.Find("frames:") >= 0) sscanf_s((LPCSTR)line + line.Find("frames:") + 7, "%d", &numFrames);
             if (line.Find("parents:") >= 0) {
                 const char* p = (LPCSTR)line + line.Find("parents:") + 8;
                 while (*p && numBones < 64) {
@@ -466,7 +466,7 @@ STDMETHODIMP CMultimediaExemplarObject::ActorPlayAnimation(BSTR bstrAnimFile)
         bool hasDirectPos = false;
         char* pBuf = line.GetBuffer(4096);
         int pos = 0;
-        sscanf(pBuf, "%d: %n", &frameNum, &pos);
+        sscanf_s(pBuf, "%d: %n", &frameNum, &pos);
 
         while (pBuf[pos]) {
             char jointName[64] = {0};
@@ -474,11 +474,11 @@ STDMETHODIMP CMultimediaExemplarObject::ActorPlayAnimation(BSTR bstrAnimFile)
             float px = 0, py = 0, pz = 0;
             int consumed = 0;
             // Try 6-value format first (deltaRot + position), fall back to 3-value (rotation only)
-            int nFields = sscanf(&pBuf[pos], "%s %f %f %f %f %f %f%n", jointName, &xr, &yr, &zr, &px, &py, &pz, &consumed);
+            int nFields = sscanf_s(&pBuf[pos], "%s %f %f %f %f %f %f%n", jointName, (unsigned)_countof(jointName), &xr, &yr, &zr, &px, &py, &pz, &consumed);
             if (nFields < 7) {
                 consumed = 0;
                 px = py = pz = -999.0f; // sentinel: no position data
-                if (sscanf(&pBuf[pos], "%s %f %f %f%n", jointName, &xr, &yr, &zr, &consumed) < 4)
+                if (sscanf_s(&pBuf[pos], "%s %f %f %f%n", jointName, (unsigned)_countof(jointName), &xr, &yr, &zr, &consumed) < 4)
                     break;
                 if (totalFramesPlayed == 0 && jointsThisFrame == 0) {
                     CString dbg; dbg.Format("PlayAnimation: 6-val sscanf got %d fields, falling back to 3-val\n", nFields);

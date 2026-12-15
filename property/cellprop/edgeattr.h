@@ -67,7 +67,7 @@ inline
 BOOL
 EdgeAttr::ParseASCII(FILE *pf)
 {
-	fscanf(pf, "%u", &bvFlags);
+	fscanf_s(pf, "%u", &bvFlags);
 
 	return TRUE;
 }

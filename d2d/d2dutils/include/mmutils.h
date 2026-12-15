@@ -172,8 +172,8 @@ void _MMTrace(const char *szFmt, ...);
 	#if defined(_DEBUG) && defined(_WINDOWS)
 		#define DBGMSG(__sz) MACSTART OutputDebugString(__sz); MACEND
 		#define DBGMSG0(__sz) DBGMSG(__sz)
-		#define DBGMSG1(__sz, __arg1) MACSTART sprintf(g_rgchTmpBuf, __sz, __arg1); DBGMSG(g_rgchTmpBuf); MACEND
-		#define DBGMSG2(__sz, __arg1, __arg2) MACSTART sprintf(g_rgchTmpBuf, __sz, __arg1, __arg2); DBGMSG(g_rgchTmpBuf); MACEND
+		#define DBGMSG1(__sz, __arg1) MACSTART _snprintf_s(g_rgchTmpBuf, _TRUNCATE, __sz, __arg1); DBGMSG(g_rgchTmpBuf); MACEND
+		#define DBGMSG2(__sz, __arg1, __arg2) MACSTART _snprintf_s(g_rgchTmpBuf, _TRUNCATE, __sz, __arg1, __arg2); DBGMSG(g_rgchTmpBuf); MACEND
 	#else
 		#define DBGMSG(__sz) MACSTART fprintf(stderr, __sz); MACEND
 		#define DBGMSG0(__sz) DBGMSG(__sz)
@@ -208,7 +208,7 @@ void _MMTrace(const char *szFmt, ...);
 #if defined(_WINDOWS)
 	const char *WinMsgIDToString(unsigned int uMsgID);
 	#define DBGWINMSG(wMsgID, wParam, lParam) MACSTART \
-		sprintf(g_rgchTmpBuf,"%16s | %04X | %08lX | %8d | %8d\n\r", WinMsgIDToString(wMsgID), wParam, lParam, HIWORD(lParam), LOWORD(lParam));\
+		_snprintf_s(g_rgchTmpBuf, _TRUNCATE, "%16s | %04X | %08lX | %8d | %8d\n\r", WinMsgIDToString(wMsgID), wParam, lParam, HIWORD(lParam), LOWORD(lParam));\
 		DBGMSG(g_rgchTmpBuf); MACEND
 #endif
 

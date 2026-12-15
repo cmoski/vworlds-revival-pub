@@ -1230,7 +1230,7 @@ STDMETHODIMP CSystemExemplarObject::UploadFile( BSTR bstrLocalName, BSTR bstrRem
 		char szFName[_MAX_FNAME];
 		char szExt[_MAX_EXT];
 
-		_splitpath(strLocalName, NULL, NULL, szFName, szExt);
+		_splitpath_s(strLocalName, NULL, 0, NULL, 0, szFName, _countof(szFName), szExt, _countof(szExt));
 		strURL += "/";
 		strURL += szFName;
 		strURL += szExt;

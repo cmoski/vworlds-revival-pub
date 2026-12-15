@@ -12,6 +12,7 @@
 //     combined debug stuff
 
 #include "D2DUtils.h"
+#include <stdarg.h>
 
 char g_rgchTmpBuf[nTMPBUFSIZE];
 
@@ -19,7 +20,7 @@ char g_rgchTmpBuf[nTMPBUFSIZE];
 // Debug Stuff
 //
 void _MMStall(const char *szExp, const char *szFile, int nLine) {
-	sprintf(g_rgchTmpBuf, "error: (%s) in %s at line %d\n", szExp, szFile, nLine);
+	_snprintf_s(g_rgchTmpBuf, _TRUNCATE, "error: (%s) in %s at line %d\n", szExp, szFile, nLine);
 
 #ifdef _WINDOWS
 	OutputDebugString(g_rgchTmpBuf);
@@ -36,7 +37,10 @@ void _MMStall(const char *szExp, const char *szFile, int nLine) {
 
 void _MMTrace(const char *szFmt, ...)
 {
-	_vsnprintf(g_rgchTmpBuf, nTMPBUFSIZE - 1, szFmt, (va_list) (&szFmt+1));
+	va_list args;
+	va_start(args, szFmt);
+	_vsnprintf_s(g_rgchTmpBuf, _TRUNCATE, szFmt, args);
+	va_end(args);
 
 #if defined(_WINDOWS) && defined(_DEBUG)
 	OutputDebugString(g_rgchTmpBuf);

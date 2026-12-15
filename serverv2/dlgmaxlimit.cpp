@@ -92,7 +92,7 @@ BOOL CDlgMaxLimit::OnInitDialog()
 	if (dwLimit > 0)
 	{
 		m_btnNoLimit=1;
-		_ultoa(dwLimit,buffer,10);		
+		_ultoa_s(dwLimit, buffer, 10);		
 		m_strMaxLimit=buffer;
 	}
 

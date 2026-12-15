@@ -402,7 +402,8 @@ STDMETHODIMP CMultimediaExemplarObject::Wear(IThing * pThing)
 		return hr;
 	if (FAILED(hr = CreateAccessoryData(bstrName, 0, 0, &pVWAccessoryData)))
 		return hr;
-	if (FAILED(hr = pWornAccessories->put_ObjectProperty(CComBSTR(ltoa(lID, buff, 10)), pVWAccessoryData)))
+	_ltoa_s(lID, buff, 10);
+	if (FAILED(hr = pWornAccessories->put_ObjectProperty(CComBSTR(buff), pVWAccessoryData)))
 		return hr;
 
 	// 6. Tell the item it's being worn
@@ -471,7 +472,8 @@ STDMETHODIMP CMultimediaExemplarObject::UnWear(IThing * pThing)
 	// 4.  Remove the worn accessory
 	if (FAILED(hr = pThis->get_ObjectPropertyExt(CComBSTR("WornAccessories"), IID_IPropertyMap, (IObjectProperty**)&pWornAccessories)))
 		return hr;
-	if (FAILED(hr = pWornAccessories->Remove(CComBSTR(ltoa(lID, buff, 10)))))
+	_ltoa_s(lID, buff, 10);
+	if (FAILED(hr = pWornAccessories->Remove(CComBSTR(buff))))
 		return hr;
 
 	// 5. Tell the item it's being unworn
@@ -686,8 +688,8 @@ STDMETHODIMP CMultimediaExemplarObject::ThumbnailFileName(BSTR *pbstrFileName)
 	}
 
 	// If the file is a sprite file we'll need to crack it to get the thumbnail.
-	_splitpath(CString(bstrFileName), NULL, NULL, NULL, szExt );
-	if (bstrFileName.Length() && stricmp(szExt, ".SPR") == 0)
+	_splitpath_s(CString(bstrFileName), NULL, 0, NULL, 0, NULL, 0, szExt, _countof(szExt));
+	if (bstrFileName.Length() && _stricmp(szExt, ".SPR") == 0)
 	{
 		CComPtr<IInternetFileManager>	pINetFile;
 		CComPtr<ISpriteManager>		pSpriteManager;
@@ -729,7 +731,7 @@ STDMETHODIMP CMultimediaExemplarObject::ThumbnailFileName(BSTR *pbstrFileName)
         }
 
 		// now stick it onto the path name
-		_splitpath(CString(bstrFileName), driveName, pathName, NULL, NULL );
+		_splitpath_s(CString(bstrFileName), driveName, _countof(driveName), pathName, _countof(pathName), NULL, 0, NULL, 0);
 		fullName = CString(driveName) + CString(pathName) + CString(bstrThumbNail);
 		bstrThumbNail = fullName;
 		*pbstrFileName = bstrThumbNail.Copy();
