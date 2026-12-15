@@ -120,7 +120,7 @@ STDMETHODIMP CPuppet::Update(void *arg) {
 		IJoint *ij;
 		IVWFrame *baseframe=NULL;
 		
-		_ftime(&time1);
+		_ftime_s(&time1);
 
 		int elapsedMS = ((time1.time - prevTime.time)*1000) + time1.millitm - prevTime.millitm;
 		float timeElapsed = (float)elapsedMS/1000;
@@ -305,7 +305,7 @@ STDMETHODIMP CPuppet::Start() {
 	}
 	running = true;
 	prevFrame =0;
-	_ftime(&prevTime);
+	_ftime_s(&prevTime);
 	return S_OK;
 }
 
@@ -475,7 +475,7 @@ STDMETHODIMP CPuppet::put_Animation(int animNum) {
 	curFrame = 0;
 	if (curAnim != walkCycle) running = true;
 	prevFrame =0;
-	_ftime(&prevTime);
+	_ftime_s(&prevTime);
 	return S_OK;
 }
 

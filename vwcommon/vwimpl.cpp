@@ -24,7 +24,7 @@ void _cdecl VWTrace(IWorld* pworld, LPCTSTR lpszComponent, int iLevel, LPCTSTR l
 
 	try
 	{
-		/* nBuf = */ _vsntprintf(szBuffer, sizeof(szBuffer), lpszFormat, args);
+		/* nBuf = */ _vsntprintf_s(szBuffer, _countof(szBuffer), _TRUNCATE, lpszFormat, args);
 //		ASSERT(nBuf < sizeof(szBuffer));
 	}
 	catch (...)
@@ -96,7 +96,7 @@ void _cdecl VWReport(IWorld* pworld, long lHint, LPCTSTR lpszFormat, ...)
 //	int nBuf;
 	TCHAR szBuffer[4096];
 
-	/* nBuf = */ _vsntprintf(szBuffer, sizeof(szBuffer), lpszFormat, args);
+	/* nBuf = */ _vsntprintf_s(szBuffer, _countof(szBuffer), _TRUNCATE, lpszFormat, args);
 //	ASSERT(nBuf < sizeof(szBuffer));
 
 	// NOTE: added OutputDebugString in VWClient::OnReport

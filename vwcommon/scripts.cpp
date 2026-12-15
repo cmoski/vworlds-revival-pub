@@ -30,6 +30,15 @@
 #include <stdio.h>
 #include <scripts.h>
 
+// strerror_s into a local buffer: the safe form of ::strerror(errno).
+static CString ErrnoText(int nErr)
+{
+	char szErr[256];
+	if (strerror_s(szErr, nErr) != 0)
+		szErr[0] = '\0';
+	return CString(szErr);
+}
+
 #define SCRIPTSITE_DEBUG
 
 #define E_MAX 17
@@ -871,7 +880,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 		m_ERROR = E_FILE_IO;
 		ASSERT(m_ERROR >= 0);
 		ASSERT(m_ERROR < E_MAX);
-		error_list[ E_FILE_IO ] = ::strerror(errno);
+		error_list[ E_FILE_IO ] = ErrnoText(errno);
 		return E_FAIL;
 	}
 	cch = stat.st_size;
@@ -891,7 +900,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 	if (!pfile)
 	{
 		m_ERROR = E_FILE_IO;
-		error_list[ E_FILE_IO] = ::strerror(errno);
+		error_list[ E_FILE_IO] = ErrnoText(errno);
 		hr = E_FAIL;
 		goto Error;
 	}

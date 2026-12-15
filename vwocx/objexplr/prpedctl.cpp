@@ -307,22 +307,22 @@ BOOL CPropEdCtrl::GetTypeAndValueFromVariant(VARIANT varItem, CString &strType, 
 			break;
 		case VT_I2:
 			strType.LoadString(IDS_TYPE_INTEGER);
-			sprintf(buf, "%d", varItem.iVal);
+			sprintf_s(buf, "%d", varItem.iVal);
 			strValue = buf;
 			break;
 		case VT_I4:
 			strType.LoadString(IDS_TYPE_LONG);
-			sprintf(buf, "%d", varItem.lVal);
+			sprintf_s(buf, "%d", varItem.lVal);
 			strValue = buf;
 			break;
 		case VT_R4:
 			strType.LoadString(IDS_TYPE_FLOAT);
-			sprintf(buf, "%.3f", varItem.fltVal);
+			sprintf_s(buf, "%.3f", varItem.fltVal);
 			strValue = buf;
 			break;
 		case VT_R8:
 			strType.LoadString(IDS_TYPE_DOUBLE);
-			sprintf(buf, "%lg", varItem.dblVal);
+			sprintf_s(buf, "%lg", varItem.dblVal);
 			strValue = buf;
 			break;
 		case VT_UNKNOWN:
@@ -402,7 +402,7 @@ BOOL CPropEdCtrl::GetTypeAndValueFromVariant(VARIANT varItem, CString &strType, 
 					float x,y,z;
 					hr = pVector->get( &x, &y, &z );
 					if (FAILED(hr)) goto failexit;
-					sprintf(buf, "%.3f, %.3f, %.3f", x,y,z);
+					sprintf_s(buf, "%.3f, %.3f, %.3f", x,y,z);
 					strValue = buf;
 				}
 				else if ( SUCCEEDED ( hr = varItem.punkVal->QueryInterface( IID_IVWGeometry, (LPVOID*) &pGeometry) ) )
@@ -516,7 +516,7 @@ BOOL CPropEdCtrl::GetTypeAndValueFromVariant(VARIANT varItem, CString &strType, 
 					float x,y,z;
 					hr = pVector->get( &x, &y, &z );
 					if (FAILED(hr)) goto failexit;
-					sprintf(buf, "%.3f, %.3f, %.3f", x,y,z);
+					sprintf_s(buf, "%.3f, %.3f, %.3f", x,y,z);
 					strValue = buf;
 				}
 				else if ( SUCCEEDED ( hr = varItem.pdispVal->QueryInterface( IID_IVWGeometry, (LPVOID*) &pGeometry) ) )
