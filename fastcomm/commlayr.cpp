@@ -837,7 +837,7 @@ int CConnection::_StartReceiving(void)
 		return 1;
 
 	//place requests in queue to initialize receives.
-	for(long i = 0; 
+	for(DWORD i = 0; 
 		i < g_SystemInfo.dwNumberOfProcessors * NUMBER_OF_QUEUED_RECVS_PER_CONNECTION_PER_PROCESSOR; 
 		i++)
 	{

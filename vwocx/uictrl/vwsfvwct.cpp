@@ -287,7 +287,7 @@ CVWSelfVwCtrl::CVWSelfVwCtrl()
 	m_bHandleWorldEvents = TRUE;
 
 	// Need a unique cookie for the self view image.
-	char buff[10];
+	char buff[34];
 	m_bstrSelfViewName = CComBSTR(ltoa(DWORD(this), buff, 10));
 }
 
@@ -433,7 +433,7 @@ void CVWSelfVwCtrl::OnLButtonUp(UINT nFlags, CPoint point)
 	float				fX, fY;
 	long				lThingID;
 	static CComBSTR		bstrWornAccessories("WornAccessories");
-	char				buff[10];
+	char				buff[34];
 
 	if (m_bTrackingMouse)
 	{

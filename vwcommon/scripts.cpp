@@ -1166,7 +1166,7 @@ HRESULT CScriptSite::ShowActions()
 						int idMember = pFuncDesc->memid;
 						
 						ptinfo->GetDocumentation(idMember, &bstrName.m_str, NULL, NULL, NULL);
-						fwprintf(fout, L"ID %d, name = %s", idMember, bstrName);
+						fwprintf(fout, L"ID %d, name = %ls", idMember, bstrName.m_str);
 
 						ptinfo->ReleaseFuncDesc(pFuncDesc);
 					}

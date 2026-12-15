@@ -354,7 +354,7 @@ STDMETHODIMP CMultimediaExemplarObject::Wear(IThing * pThing)
 	VARIANT_BOOL				bVal;
 	CComBSTR					bstrName;
 	long						lID;
-	char						buff[10];
+	char						buff[34];
     HRESULT                     hr = S_OK;
 
     if (pThing == NULL)
@@ -434,7 +434,7 @@ STDMETHODIMP CMultimediaExemplarObject::UnWear(IThing * pThing)
 	CComPtr<IPropertyMap>		pWornAccessories;
 	VARIANT_BOOL				bVal;
 	long						lID;
-	char						buff[10];
+	char						buff[34];
     HRESULT                     hr = S_OK;
 
     if (pThing == NULL)

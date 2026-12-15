@@ -173,7 +173,7 @@ void _MMTrace(const char *szFmt, ...);
 		#define DBGMSG(__sz) MACSTART OutputDebugString(__sz); MACEND
 		#define DBGMSG0(__sz) DBGMSG(__sz)
 		#define DBGMSG1(__sz, __arg1) MACSTART sprintf(g_rgchTmpBuf, __sz, __arg1); DBGMSG(g_rgchTmpBuf); MACEND
-		#define DBGMSG2(__sz, __arg1, __arg2) MACSTART sprintf(g_rgchTmpBuf, __sz, __arg1, __arg2); DBGMSG(rgchTmpBuf); MACEND
+		#define DBGMSG2(__sz, __arg1, __arg2) MACSTART sprintf(g_rgchTmpBuf, __sz, __arg1, __arg2); DBGMSG(g_rgchTmpBuf); MACEND
 	#else
 		#define DBGMSG(__sz) MACSTART fprintf(stderr, __sz); MACEND
 		#define DBGMSG0(__sz) DBGMSG(__sz)
