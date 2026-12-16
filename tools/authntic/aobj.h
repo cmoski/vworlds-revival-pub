@@ -260,9 +260,9 @@ ERROR_ENCOUNTERED:
 
 	STDMETHOD(SetUserInfo)(/*[in]*/ BSTR bstrUser, /*[in]*/ BSTR bstrPassword, /*[in]*/ BSTR bstrDomain)
 	{
-		strcpy(m_szUser, CString(bstrUser));
-		strcpy(m_szPassword, CString(bstrPassword));
-		strcpy(m_szDomain, CString(bstrDomain));
+		strncpy_s(m_szUser, CString(bstrUser), _TRUNCATE);
+		strncpy_s(m_szPassword, CString(bstrPassword), _TRUNCATE);
+		strncpy_s(m_szDomain, CString(bstrDomain), _TRUNCATE);
 		return S_OK;
 	}
 

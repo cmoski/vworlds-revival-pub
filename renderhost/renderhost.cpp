@@ -836,8 +836,9 @@ public:
     virtual BOOL InitInstance()
     {
         AllocConsole();
-        freopen("CONOUT$", "w", stdout);
-        freopen("CONOUT$", "w", stderr);
+        FILE *pConsole = NULL;
+        freopen_s(&pConsole, "CONOUT$", "w", stdout);
+        freopen_s(&pConsole, "CONOUT$", "w", stderr);
 
         AfxEnableControlContainer();
         _Module.Init(NULL, m_hInstance);

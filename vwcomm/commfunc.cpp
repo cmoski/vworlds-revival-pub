@@ -3059,6 +3059,7 @@ HRESULT CVWCommObject::CommHandleHeader(CVWCommConnection *pconn)
 {
 	char *pszData = (char *) pconn->m_pbRead;
 	char *psz;
+	char *pszTokContext = NULL;
 	HRESULT hr = S_OK;
 
 	ASSERT(!pconn->ClientSide());
@@ -3084,7 +3085,7 @@ HRESULT CVWCommObject::CommHandleHeader(CVWCommConnection *pconn)
 	}
 
 	// process the request line first
-	psz = strtok(pszData, " ");
+	psz = strtok_s(pszData, " ", &pszTokContext);
 	if (psz==NULL)
 	{
 #ifdef PL_CHANNEL_DEBUG
@@ -3105,7 +3106,7 @@ HRESULT CVWCommObject::CommHandleHeader(CVWCommConnection *pconn)
 	}
 
 	// get the request-URI
-	psz = strtok(NULL, " ");
+	psz = strtok_s(NULL, " ", &pszTokContext);
 	if (psz==NULL)
 	{
 #ifdef PL_CHANNEL_DEBUG
@@ -3116,7 +3117,7 @@ HRESULT CVWCommObject::CommHandleHeader(CVWCommConnection *pconn)
 	}
 
 	// up case
-	_strupr(psz);
+	_strupr_s(psz, strlen(psz) + 1);
 
 	// if URI begins with HTTP://, strip that and the server name off
 	if (strstr(psz, "HTTP://")==psz)
@@ -3582,7 +3583,7 @@ HRESULT CVWCommObject::CommGetProxyServer(LPCTSTR pszServer, BOOL& bUseProxy, CS
 
 	// parse out the proxy server and port
 	char *pszProxy = szProxy;
-	strupr(szProxy);
+	_strupr_s(szProxy);
 	if (strstr(pszProxy, "HTTP://")==pszProxy)
 	{
 		// skip the protocol
@@ -3671,14 +3672,14 @@ void LogData(LPCTSTR pszHeader, BYTE *pbData, DWORD cbData)
 			if (i>0)
 				Log(szLine);
 
-			sprintf(szLine, "%05d: ", i);
+			sprintf_s(szLine, "%05d: ", i);
 			for (int j=8; j<72; j++)
 				szLine[j] = ' ';
 			szLine[55] = ':';
-			strcpy( &szLine[72], "\r\n");
+			strcpy_s(&szLine[72], sizeof(szLine) - 72, "\r\n");
 		}
 
-		sprintf(szNum, "%02X", pbData[i]);
+		sprintf_s(szNum, "%02X", pbData[i]);
 		szLine[k*3+7] = szNum[0];
 		szLine[k*3+8] = szNum[1];
 

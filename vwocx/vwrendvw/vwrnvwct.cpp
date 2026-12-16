@@ -2327,7 +2327,7 @@ BOOL CVWRenderViewCtrl::OnToolTipNeedText(UINT id, NMHDR * pNMHDR, LRESULT *pRes
 							goto ERROR_ENCOUNTERED;
 
 						CString strTip(bstrObjName);
-						::strncpy(pTTT->szText, strTip, 79);
+						strncpy_s(pTTT->szText, strTip, _TRUNCATE);
 						pTTT->szText[79] = 0;
 						bHandled = TRUE;
 						m_ToolTipShown = TRUE;

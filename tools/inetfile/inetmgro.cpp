@@ -416,7 +416,7 @@ HRESULT CInternetFileManagerObject::GetFileComplex(BSTR bstrURL, BSTR *pbstrFina
 	*pbstrFinalPath = NULL;
 
 	//extract extension
-	_splitpath(CString(bstrURL), NULL, NULL, NULL, szPath);
+	_splitpath_s(CString(bstrURL), NULL, 0, NULL, 0, NULL, 0, szPath, _countof(szPath));
 	strExtension = CString(szPath);
 	strExtension = strExtension.Right(strExtension.GetLength()-1);
 

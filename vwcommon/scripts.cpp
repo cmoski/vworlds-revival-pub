@@ -12,6 +12,7 @@
 #include <Memory.h>
 #include <OleCtl.h>
 #include <winnls.h>
+#include <share.h>
 #include <Objsafe.h>
 
 // ActiveX Scripting related headers
@@ -28,6 +29,15 @@
 #include <sys/stat.h>
 #include <stdio.h>
 #include <scripts.h>
+
+// strerror_s into a local buffer: the safe form of ::strerror(errno).
+static CString ErrnoText(int nErr)
+{
+	char szErr[256];
+	if (strerror_s(szErr, nErr) != 0)
+		szErr[0] = '\0';
+	return CString(szErr);
+}
 
 #define SCRIPTSITE_DEBUG
 
@@ -861,7 +871,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 	char dir[_MAX_DIR];
 	char ext[_MAX_EXT];
 	char fname[_MAX_FNAME];
-   _splitpath( LPCSTR(pszFileName), drive, dir,fname,ext);
+   _splitpath_s( LPCSTR(pszFileName), drive, dir, fname, ext);
 
 
 	// Find the length of the file
@@ -870,7 +880,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 		m_ERROR = E_FILE_IO;
 		ASSERT(m_ERROR >= 0);
 		ASSERT(m_ERROR < E_MAX);
-		error_list[ E_FILE_IO ] = ::strerror(errno);
+		error_list[ E_FILE_IO ] = ErrnoText(errno);
 		return E_FAIL;
 	}
 	cch = stat.st_size;
@@ -886,11 +896,11 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 
 	// Open & read the file
 	m_clineOffset = nOffset;
-	pfile = fopen(pszFileName, "rb");
+	pfile = _fsopen(pszFileName, "rb", _SH_DENYNO);
 	if (!pfile)
 	{
 		m_ERROR = E_FILE_IO;
-		error_list[ E_FILE_IO] = ::strerror(errno);
+		error_list[ E_FILE_IO] = ErrnoText(errno);
 		hr = E_FAIL;
 		goto Error;
 	}
@@ -946,7 +956,7 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 			char ifname[_MAX_FNAME];
 			CString strFile = pszArg;
 
-			_splitpath( pszArg,idrive, idir, ifname, iext );
+			_splitpath_s( pszArg, idrive, idir, ifname, iext );
 			// Separate absolute from relative path names
 			// Fully qualified path name
 			if (( strlen(idrive) > 0 ) ||
@@ -958,9 +968,9 @@ HRESULT CScriptSite::ParseFile(CString& pszFileName, CString& pstrItemName, int 
 			else // relative path
 			{
 				char full[_MAX_PATH], part[_MAX_PATH];
-				strcpy(part,drive);
-				strcat(part,dir);
-				strcat(part,pszArg);
+				strncpy_s(part, drive, _TRUNCATE);
+				strncat_s(part, dir, _TRUNCATE);
+				strncat_s(part, pszArg, _TRUNCATE);
 
 				if( _fullpath( full, part, _MAX_PATH ) != NULL )
 				{
@@ -1148,7 +1158,7 @@ HRESULT CScriptSite::ShowActions()
 
 		pdisp->QueryInterface(IID_ITypeInfo, (void**) &ptinfo);
 
-		FILE * fout = fopen("actions.txt","wt");
+		FILE * fout = _fsopen("actions.txt", "wt", _SH_DENYNO);
 
 		if ((pdisp->GetTypeInfo(0,LOCALE_SYSTEM_DEFAULT, &ptinfo) == S_OK) && ptinfo && fout)
 		{	
@@ -1166,7 +1176,7 @@ HRESULT CScriptSite::ShowActions()
 						int idMember = pFuncDesc->memid;
 						
 						ptinfo->GetDocumentation(idMember, &bstrName.m_str, NULL, NULL, NULL);
-						fwprintf(fout, L"ID %d, name = %s", idMember, bstrName);
+						fwprintf(fout, L"ID %d, name = %ls", idMember, bstrName.m_str);
 
 						ptinfo->ReleaseFuncDesc(pFuncDesc);
 					}

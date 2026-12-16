@@ -22,7 +22,7 @@ using namespace std;
 #include "puppetob.h"
 #include <sys/types.h>
 #include <sys/timeb.h>
-#include <fstream>\nusing namespace std;
+#include <fstream>
 
 #define D2R(X) (3.14159*(X)/180.)
 
@@ -120,7 +120,7 @@ STDMETHODIMP CPuppet::Update(void *arg) {
 		IJoint *ij;
 		IVWFrame *baseframe=NULL;
 		
-		_ftime(&time1);
+		_ftime_s(&time1);
 
 		int elapsedMS = ((time1.time - prevTime.time)*1000) + time1.millitm - prevTime.millitm;
 		float timeElapsed = (float)elapsedMS/1000;
@@ -305,7 +305,7 @@ STDMETHODIMP CPuppet::Start() {
 	}
 	running = true;
 	prevFrame =0;
-	_ftime(&prevTime);
+	_ftime_s(&prevTime);
 	return S_OK;
 }
 
@@ -363,7 +363,7 @@ STDMETHODIMP CPuppet::AddMotion(BSTR bstrFileName) {
 			pbuf = str.GetBuffer(1024);
 			gestureName[0] = '\0';
 			motion[0] = '\0';
-			count = sscanf(pbuf, "%s %s", motion, gestureName);
+			count = sscanf_s(pbuf, "%s %s", motion, (unsigned)_countof(motion), gestureName, (unsigned)_countof(gestureName));
 			if (count > 0) {
 				if (strcmp(motion, "MOTION")==0 || strcmp(motion, "MOTIONCYCLE")==0) break;
 			}
@@ -390,7 +390,7 @@ STDMETHODIMP CPuppet::AddMotion(BSTR bstrFileName) {
 
 		motionIn.ReadString(str);
 		pbuf = str.GetBuffer( 1024);
-		sscanf(pbuf, "%s", gestureName);
+		sscanf_s(pbuf, "%s", gestureName, (unsigned)_countof(gestureName));
 		if (strcmp(gestureName, "Text:") ==0) {
 			GestureTexts->Add(new CString(&pbuf[5]));
 			motionIn.ReadString(str);
@@ -398,7 +398,7 @@ STDMETHODIMP CPuppet::AddMotion(BSTR bstrFileName) {
 		}
 		else GestureTexts->Add(new CString(""));
 
-		if (sscanf(pbuf, "Frames: %d", &newFrames)!=1) {
+		if (sscanf_s(pbuf, "Frames: %d", &newFrames)!=1) {
 			hr = E_FAIL;
 			goto Cleanup_ParseMotion;
 		}
@@ -413,7 +413,7 @@ STDMETHODIMP CPuppet::AddMotion(BSTR bstrFileName) {
 			frame = new double[newJoints];
 			start=0;
 			for (int c = 0; c < newJoints; c++) {
-				if (sscanf(&pbuf[start],"%f %n", &val, &count)==0) {
+				if (sscanf_s(&pbuf[start], "%f %n", &val, &count)==0) {
 					hr = E_FAIL;
 					goto Cleanup_ParseMotion;
 				}
@@ -475,7 +475,7 @@ STDMETHODIMP CPuppet::put_Animation(int animNum) {
 	curFrame = 0;
 	if (curAnim != walkCycle) running = true;
 	prevFrame =0;
-	_ftime(&prevTime);
+	_ftime_s(&prevTime);
 	return S_OK;
 }
 

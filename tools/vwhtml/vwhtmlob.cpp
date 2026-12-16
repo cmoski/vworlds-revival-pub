@@ -77,7 +77,7 @@ CVWHtmlObject::CVWHtmlObject() :
 	else
 	{
 		VERIFY( ::GetSystemDirectory(szSysDir, _MAX_PATH) > 0 );
-		_splitpath( szSysDir, szDrive, NULL, NULL, NULL);
+		_splitpath_s(szSysDir, szDrive, _countof(szDrive), NULL, 0, NULL, 0, NULL, 0);
 
 		// compose cache path
 		strContentPath = szDrive;

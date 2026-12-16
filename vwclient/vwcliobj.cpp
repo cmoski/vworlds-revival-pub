@@ -1316,7 +1316,7 @@ HRESULT CVWClientObject::ProcessAdminMessage(IUnMarshallBuffer *puBuffer, BYTE c
 		case 'W': 
 		{
 			char buffer[20];
-			ltoa(SHUTDOWN_WAIT_TIME,buffer,10);
+			_ltoa_s(SHUTDOWN_WAIT_TIME, buffer, 10);
 			// for Debug use:
 			FireOnTrace(CComBSTR("CVWClientObject::ProcessAdminMessage: Received admin message. Request client to complete his session. Logoff forced in "+CString(buffer)+" ms.\n"));
 			VWTRACE(m_pPrimaryWorld, "VWCLIENT", VWT_IMPORTANT, "CVWClientObject::ProcessAdminMessage: Received admin message. Request client to complete his session. Logoff forced in "+CString(buffer)+" ms.\n");			

@@ -233,19 +233,19 @@ STDMETHODIMP CVWGeometrySprite::InitializeSprite(VARIANT_BOOL bForceDownload)
 		bForceDownload = VARIANT_TRUE;
 
 	// See if we need to read a sprite file.
-	_splitpath(CString(m_bstrGeometryName), NULL, NULL, NULL, szExt );
+	_splitpath_s(CString(m_bstrGeometryName), NULL, 0, NULL, 0, NULL, 0, szExt, _countof(szExt));
 	strImageURLToLoad = m_bstrGeometryName;
 
 	// If its an SPR file read it. If not and this is an avatar, or if we fail to read it
 	// and this is an avtar then read the default sprite file.
-	if ((stricmp(szExt, ".SPR") == 0 &&
+	if ((_stricmp(szExt, ".SPR") == 0 &&
 		 FAILED(hr = ReadSpriteFile(m_bstrGeometryName, VARIANT_TRUE))) ||
-		(stricmp(szExt, ".SPR") != 0 && bIsAvatar))
+		(_stricmp(szExt, ".SPR") != 0 && bIsAvatar))
 	{
 		if (!bIsAvatar || FAILED(hr = ReadSpriteFile(m_bstrDefaultSpriteFile, FAILED(hr))))
 			return hr;
 	}
-	if ((stricmp(szExt, ".SPR") == 0) && SUCCEEDED(hr))
+	if ((_stricmp(szExt, ".SPR") == 0) && SUCCEEDED(hr))
 		strImageURLToLoad = m_bstrImageFileURL;
 
 	// Now try to download the image file.
@@ -257,7 +257,7 @@ STDMETHODIMP CVWGeometrySprite::InitializeSprite(VARIANT_BOOL bForceDownload)
 			// Get remote image file asyncronously.
 			// Cancel previous download (if any).
 			char buff[20];
-			ltoa((DWORD)this,buff,10);
+			_ltoa_s((DWORD)this, buff, 10);
 			m_pINetFileManager->FileDLDone(CComBSTR(CString(buff)));
 			if (FAILED(hr = m_pINetFileManager->GetFileAsync(CComBSTR(strImageURLToLoad),
 															 (long)this,
@@ -290,7 +290,7 @@ STDMETHODIMP CVWGeometrySprite::InitializeSprite(VARIANT_BOOL bForceDownload)
 	}
 
 	// If we didn't load a sprite file we will need to create the data for one.
-	if (!bIsAvatar && stricmp(szExt, ".SPR") != 0)
+	if (!bIsAvatar && _stricmp(szExt, ".SPR") != 0)
 	{
 		// We need to create sprite file data.
 		if (FAILED(hr = m_pSpriteManager->CreateSpriteFileData(m_pSpriteImage, -1)))
@@ -469,8 +469,8 @@ STDMETHODIMP CVWGeometrySprite::OnDone_T2(HRESULT hresult, BSTR bstrFinalPath, l
 	}
 
 	// If we didn't load a sprite file we will need to create the data for one.
-	_splitpath(CString(bstrFinalPath), NULL, NULL, NULL, szExt);
-	if (!bIsAvatar && stricmp(szExt, ".SPR") != 0)
+	_splitpath_s(CString(bstrFinalPath), NULL, 0, NULL, 0, NULL, 0, szExt, _countof(szExt));
+	if (!bIsAvatar && _stricmp(szExt, ".SPR") != 0)
 	{
 		// We need to create sprite file data.
 		if (FAILED(hr = m_pSpriteManager->CreateSpriteFileData(m_pSpriteImage, -1)))

@@ -217,7 +217,7 @@ HRESULT CBoundaryDisplayObject::DrawBoundaryEdgeIndex(HDC hDC, int nPosX, int nP
 	fX /= fLen;
 	fY /= fLen;
 
-	nNumChar = sprintf(tmpstr, "%d", nIndex);
+	nNumChar = sprintf_s(tmpstr, "%d", nIndex);
 	GetTextExtentPoint32(hDC, tmpstr, nNumChar, &sizeSize);
 	TextOut(hDC,(int) (ptMidpoint.x - sizeSize.cx / 2 + fX * sizeSize.cx),
 				(int) (ptMidpoint.y - sizeSize.cy / 2 + fY * sizeSize.cy),

@@ -195,7 +195,7 @@ HRESULT CWorkQueue::Init()
 	#ifdef VARIABLE_THREAD
 	    return (StartNewThread() == TRUE);
 	#else
-		int iInitialNoThreads = g_SystemInfo.dwNumberOfProcessors;
+		DWORD iInitialNoThreads = g_SystemInfo.dwNumberOfProcessors;
 		for(DWORD i = 0; i < iInitialNoThreads; i++)
 		{
 			//go with same number of threads as processors.

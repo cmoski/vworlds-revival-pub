@@ -287,8 +287,9 @@ CVWSelfVwCtrl::CVWSelfVwCtrl()
 	m_bHandleWorldEvents = TRUE;
 
 	// Need a unique cookie for the self view image.
-	char buff[10];
-	m_bstrSelfViewName = CComBSTR(ltoa(DWORD(this), buff, 10));
+	char buff[34];
+	_ltoa_s(DWORD(this), buff, 10);
+	m_bstrSelfViewName = CComBSTR(buff);
 }
 
 
@@ -433,7 +434,7 @@ void CVWSelfVwCtrl::OnLButtonUp(UINT nFlags, CPoint point)
 	float				fX, fY;
 	long				lThingID;
 	static CComBSTR		bstrWornAccessories("WornAccessories");
-	char				buff[10];
+	char				buff[34];
 
 	if (m_bTrackingMouse)
 	{
@@ -466,12 +467,13 @@ void CVWSelfVwCtrl::OnLButtonUp(UINT nFlags, CPoint point)
 		// Update in world property for the accessory.
 		if (FAILED(pUser->get_ObjectProperty(bstrWornAccessories, (IObjectProperty**)&pWornAccessories)))
 			goto ERROR_ENCOUNTERED;
-		if (FAILED(pWornAccessories->get_ObjectProperty(CComBSTR(ltoa(lThingID, buff, 10)), (IObjectProperty**)&pVWAccessoryData)))
+		_ltoa_s(lThingID, buff, 10);
+		if (FAILED(pWornAccessories->get_ObjectProperty(CComBSTR(buff), (IObjectProperty**)&pVWAccessoryData)))
 			goto ERROR_ENCOUNTERED;
 		pVWAccessoryData->PutPos(fX, fY);
 		if (FAILED(m_pWorld->CloneProperty(CComVariant(pVWAccessoryData), &pvarClone)))
 			goto ERROR_ENCOUNTERED;
-		if (FAILED(pWornAccessories->put_Property(CComBSTR(ltoa(lThingID, buff, 10)), pvarClone)))
+		if (FAILED(pWornAccessories->put_Property(CComBSTR(buff), pvarClone)))
 			goto ERROR_ENCOUNTERED;
 	}
 
@@ -1378,7 +1380,7 @@ HRESULT CVWSelfVwCtrl::GeometryNameChanged()
 	}
 
 	// Extract the necessary info from the sprite file.
-	_splitpath(CString(bstrGeometryPath), NULL, NULL, NULL, szExt );
+	_splitpath_s(CString(bstrGeometryPath), NULL, 0, NULL, 0, NULL, 0, szExt, _countof(szExt));
 	if (_stricmp(szExt, ".SPR") == 0)
 	{
 		// Read the sprite file.

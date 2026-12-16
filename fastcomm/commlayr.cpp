@@ -631,7 +631,7 @@ int CConnection::_SendAsync(BYTE *pBuffer, ULONG ulSize)
 					delete pData;
 
 					char buff[200];
-					sprintf(buff, "CConnection::_SendAsync: Send timeout error. m_lTotalNoAsyncSendsInWinsockQueue = %d, m_lMaxNoAsyncSendsInWinsockQueue = %d, Time = %d", m_lTotalNoAsyncSendsInWinsockQueue, m_lMaxNoAsyncSendsInWinsockQueue, GetTickCount());
+					sprintf_s(buff, "CConnection::_SendAsync: Send timeout error. m_lTotalNoAsyncSendsInWinsockQueue = %d, m_lMaxNoAsyncSendsInWinsockQueue = %d, Time = %d", m_lTotalNoAsyncSendsInWinsockQueue, m_lMaxNoAsyncSendsInWinsockQueue, GetTickCount());
 					_Trace(buff, iRet);
 
 					DisconnectAbortive();
@@ -642,7 +642,7 @@ int CConnection::_SendAsync(BYTE *pBuffer, ULONG ulSize)
 				else
 				{
 					char buff[200];
-					sprintf(buff, "CConnection::_SendAsync: trying to recover. m_lTotalNoAsyncSendsInWinsockQueue = %d, m_lMaxNoAsyncSendsInWinsockQueue = %d, Time = %d", m_lTotalNoAsyncSendsInWinsockQueue, m_lMaxNoAsyncSendsInWinsockQueue, GetTickCount());
+					sprintf_s(buff, "CConnection::_SendAsync: trying to recover. m_lTotalNoAsyncSendsInWinsockQueue = %d, m_lMaxNoAsyncSendsInWinsockQueue = %d, Time = %d", m_lTotalNoAsyncSendsInWinsockQueue, m_lMaxNoAsyncSendsInWinsockQueue, GetTickCount());
 					_Trace(buff, iRet);
 					
 					//call client to try to release buffers.
@@ -837,7 +837,7 @@ int CConnection::_StartReceiving(void)
 		return 1;
 
 	//place requests in queue to initialize receives.
-	for(long i = 0; 
+	for(DWORD i = 0; 
 		i < g_SystemInfo.dwNumberOfProcessors * NUMBER_OF_QUEUED_RECVS_PER_CONNECTION_PER_PROCESSOR; 
 		i++)
 	{
@@ -1173,7 +1173,7 @@ int CConnection::_PostRcv(void)
 					if(iRet == WSAENOBUFS && iWaitTime < MAXIMUM_BACKOFF_WAIT_TIME)
 					{
 						char buff[200];
-						sprintf(buff, "CConnection::_PostRcv: trying to recover. Time = %d", GetTickCount());
+						sprintf_s(buff, "CConnection::_PostRcv: trying to recover. Time = %d", GetTickCount());
 						_Trace(buff, iRet);
 					
 						//call client to try to release buffers.
@@ -1185,7 +1185,7 @@ int CConnection::_PostRcv(void)
 					else
 					{					
 						char buff[200];
-						sprintf(buff, "CConnection::_PostRcv: Error. Time = %d", GetTickCount());
+						sprintf_s(buff, "CConnection::_PostRcv: Error. Time = %d", GetTickCount());
 						_Trace(buff, iRet);
 
 						//The socket's down.

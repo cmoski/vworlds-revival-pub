@@ -74,7 +74,9 @@ add_compile_definitions(
     _WIN32_WINNT=0x0601          # Updated from 0x0400 to Win7 minimum
     WINVER=0x0601
     _ATL_ALLOW_DEPRECATED_FUNCTIONS  # Keeps CComModule working in modern ATL
-    _CRT_SECURE_NO_WARNINGS      # Phase 7: replace with safe CRT calls
+    # Phase 7: first-party code uses the safe CRT, so _CRT_SECURE_NO_WARNINGS is
+    # no longer defined here and any new unsafe call shows up as C4996.
+    # Only the bundled IJG JPEG library (jpeglib, below) keeps it.
     _WINSOCK_DEPRECATED_NO_WARNINGS
     _SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS
 )
@@ -720,6 +722,7 @@ target_include_directories(jpeglib PRIVATE
 # No PCH - pure codec library
 # Legacy C code renamed to .cpp; may generate warnings
 target_compile_options(jpeglib PRIVATE /W2)  # Reduce warning level for legacy C code
+target_compile_definitions(jpeglib PRIVATE _CRT_SECURE_NO_WARNINGS)  # third-party IJG code, left as it is
 set_target_properties(jpeglib PROPERTIES LINKER_LANGUAGE CXX)
 
 # =============================================================================

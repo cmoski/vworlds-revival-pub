@@ -1213,7 +1213,7 @@ void CVWRender3D::CalculateFPS(DWORD dw2DClearTime, DWORD dw3DRenderTime, DWORD 
 		fTotal3DRenderTime = float(dwTotal3DRenderTime)/fFrames;
 		fTotal2DRenderTime = float(dwTotal2DRenderTime)/fFrames;
 		fTotalBltTime = float(dwTotalBltTime)/fFrames;
-		sprintf(sz, "FPS: %5.2f, 2DClear: %5.5f, 3DRender: %5.5f, 2DRender: %5.5f, Blt/Update: %5.5f", fFrames/float(dwDelta), fTotal2DClearTime, fTotal3DRenderTime, fTotal2DRenderTime, fTotalBltTime);
+		_snprintf_s(sz, _TRUNCATE, "FPS: %5.2f, 2DClear: %5.5f, 3DRender: %5.5f, 2DRender: %5.5f, Blt/Update: %5.5f", fFrames/float(dwDelta), fTotal2DClearTime, fTotal3DRenderTime, fTotal2DRenderTime, fTotalBltTime);
 		dwTimeMark += dwDelta;
 		dwTotal2DClearTime = 0;
 		dwTotal3DRenderTime = 0;

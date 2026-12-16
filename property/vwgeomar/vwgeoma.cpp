@@ -145,7 +145,7 @@ STDMETHODIMP CVWGeometryArticulated::Load(BSTR xFileName){
 
 	xFile.ReadString(str);
 	pbuf = str.GetBuffer( 1024);
-	sscanf(pbuf, "%s", word);
+	sscanf_s(pbuf, "%s", word, (unsigned)_countof(word));
 	if (strcmp(word, "ROOT")==0) hr = ParseJoint(pbuf, &xFile, -1);
 	else return E_FAIL;
 
@@ -154,7 +154,7 @@ STDMETHODIMP CVWGeometryArticulated::Load(BSTR xFileName){
 	//This puppet stuff can definitely be moved into script.
 	xFile.ReadString(str);
 	pbuf = str.GetBuffer( 1024);
-	sscanf(pbuf, "%s", word);
+	sscanf_s(pbuf, "%s", word, (unsigned)_countof(word));
 	if (strcmp(word, "PUPPET")==0) {		//add further behavior types
 		BSTR bstrMotionFile;
 		if (FAILED(pInternetFileManager->GetFileEx(CComBSTR(&pbuf[7]), VARIANT_FALSE, &bstrMotionFile, &bstrFinalPath)))
@@ -197,18 +197,18 @@ STDMETHODIMP CVWGeometryArticulated::ParseJoint(char *firstline, CStdioFile *xFi
 	curID++;
 
 	//first line
-	sscanf(firstline, "%s %s %s", word, jointName, jointFileName);
+	sscanf_s(firstline, "%s %s %s", word, (unsigned)_countof(word), jointName, (unsigned)_countof(jointName), jointFileName, (unsigned)_countof(jointFileName));
 
 	//open '{'
 	xFile->ReadString(str);
 	pbuf = str.GetBuffer(1024);
-	sscanf(pbuf, "%1s", word);
+	sscanf_s(pbuf, "%1s", word, (unsigned)_countof(word));
 	if (strcmp(word, "{")!=0) return E_FAIL;
 
 	//offset
 	xFile->ReadString(str);
 	pbuf = str.GetBuffer(1024);
-	count = sscanf(pbuf, "%s %f %f %f", word, &off1, &off2, &off3);
+	count = sscanf_s(pbuf, "%s %f %f %f", word, (unsigned)_countof(word), &off1, &off2, &off3);
 	if (count==0) return E_FAIL;
 	if (count < 4 || strcmp(word, "OFFSET")!=0) return E_FAIL;
 
@@ -216,7 +216,7 @@ STDMETHODIMP CVWGeometryArticulated::ParseJoint(char *firstline, CStdioFile *xFi
 	xFile->ReadString(str);
 	charCount =0;
 	pbuf = str.GetBuffer(1024);
-	count = sscanf(pbuf, "%s %d%n", word, &num, &charCount);	//num = numDOFs
+	count = sscanf_s(pbuf, "%s %d%n", word, (unsigned)_countof(word), &num, &charCount);	//num = numDOFs
 	if (count < 2) return E_FAIL;
 	if (strcmp(word, "CHANNELS")!=0) return E_FAIL;
 	//Loop for reading in DOFs
@@ -224,7 +224,7 @@ STDMETHODIMP CVWGeometryArticulated::ParseJoint(char *firstline, CStdioFile *xFi
 	int numlines=0;
 	int count2;
 	while (c < num && numlines < num + 1) {
-		count = sscanf(&pbuf[charCount], "%s%n", word, &count2);
+		count = sscanf_s(&pbuf[charCount], "%s%n", word, (unsigned)_countof(word), &count2);
 		if (count<1) {		//goto the next line
 			xFile->ReadString(str);
 			pbuf = str.GetBuffer(1024);
@@ -256,12 +256,12 @@ STDMETHODIMP CVWGeometryArticulated::ParseJoint(char *firstline, CStdioFile *xFi
 	while(true) {
 		xFile->ReadString(str);
 		pbuf = str.GetBuffer(1024);
-		if (sscanf(pbuf, "%1s", word)==0) return E_FAIL;
+		if (sscanf_s(pbuf, "%1s", word, (unsigned)_countof(word))==0) return E_FAIL;
 		if (strcmp(word, "}")==0) {		//end
 			return S_OK;
 		}
 		else {
-			if (sscanf(pbuf, "%s", word)==0) return E_FAIL;
+			if (sscanf_s(pbuf, "%s", word, (unsigned)_countof(word))==0) return E_FAIL;
 			if (strcmp(word, "JOINT")==0) {		//recurse
 				ParseJoint(pbuf, xFile, currentID);
 			}

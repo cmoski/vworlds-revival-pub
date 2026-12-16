@@ -149,7 +149,7 @@ inline CComBSTR VWBSTRFromCLSID(REFCLSID rclsid)
 inline CComBSTR VWBSTRFromLong(long x)
 {
 	char temp[20];
-	_ltoa( x, temp, 10 );
+	_ltoa_s( x, temp, 10 );
 
 	return CComBSTR(temp);
 }

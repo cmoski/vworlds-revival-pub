@@ -58,7 +58,7 @@ HRESULT CSpriteManagerObject::ReadSpriteFile(BSTR bstrSpriteFile, BSTR *pbstrErr
 	m_bstrSprFilePath = bstrSpriteFile;
 	oldPath = bstrSpriteFile;
 	thePath = newPath.GetBuffer(_MAX_DIR);
-	_splitpath(oldPath, drive, thePath, NULL, NULL);
+	_splitpath_s(oldPath, drive, _countof(drive), thePath, _MAX_DIR, NULL, 0, NULL, 0);
 	newPath.ReleaseBuffer();
 	newPath = drive + newPath;
 

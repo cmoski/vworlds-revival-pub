@@ -10,6 +10,7 @@
 #include "ctdata.h"
 #include "AHistCtl.h"
 #include <afxdlgs.h>
+#include <share.h>
 #include "ddutil.h"
 #include "cutils.h"
 #include "vwutils.h"
@@ -797,7 +798,7 @@ int CHistoryCtrl::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		cf.dwEffects |= CFE_AUTOCOLOR;
 		cf.yHeight = 180;
 		cf.bPitchAndFamily = FF_SWISS | VARIABLE_PITCH;
-		strcpy(cf.szFaceName, "Arial");
+		strcpy_s(cf.szFaceName, "Arial");
 		m_Edit.SetDefaultCharFormat(cf);
 		IndentFirst( &m_Edit, FALSE );
 
@@ -1225,7 +1226,7 @@ void CHistoryCtrl::OnSaveHistory()
 	CFileDialog dlg( FALSE, "*.txt", "History.txt", OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, szFilter, this);
 	if ( dlg.DoModal() == IDOK )
 	{
-		FILE *pFile = fopen(dlg.m_ofn.lpstrFile,"wt");
+		FILE *pFile = _fsopen(dlg.m_ofn.lpstrFile, "wt", _SH_DENYNO);
 		if ( pFile )
 		{
 			EDITSTREAM es;
@@ -1601,7 +1602,7 @@ void CHistoryCtrl::SetAutoSaveFileName(LPCTSTR lpszNewValue)
 
 	if ( m_pAutoSaveFile ) fclose( m_pAutoSaveFile );
 	m_AutoSaveFileName = lpszNewValue;
-	m_pAutoSaveFile = fopen( m_AutoSaveFileName,"a+t");
+	m_pAutoSaveFile = _fsopen(m_AutoSaveFileName, "a+t", _SH_DENYNO);
 	SetModifiedFlag();
 }
 
@@ -1896,9 +1897,9 @@ void CHistoryCtrl::PerformAutosave()
 		FILE *pFile;
 		
 		if (m_bAppendOnSave)
-			pFile = fopen(m_AutoSaveFileName, "at");
+			pFile = _fsopen(m_AutoSaveFileName, "at", _SH_DENYNO);
 		else
-			pFile = fopen(m_AutoSaveFileName,"wt");
+			pFile = _fsopen(m_AutoSaveFileName, "wt", _SH_DENYNO);
 
 		if ( pFile )
 		{

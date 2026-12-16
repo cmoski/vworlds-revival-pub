@@ -170,7 +170,7 @@ STDMETHODIMP CVWOdb::Initialize(IWorld *pWorld, BSTR bstrConnection)
 
 		// see if temporary world name
 		char szFName[_MAX_FNAME];
-		_splitpath(m_strDb, NULL, NULL, szFName, NULL);
+		_splitpath_s(m_strDb, NULL, 0, NULL, 0, szFName, _countof(szFName), NULL, 0);
 		if (szFName[0]=='~')
 			m_bTemporary = VARIANT_TRUE;
 		else
@@ -844,7 +844,7 @@ STDMETHODIMP CVWOdb::CommitAs(BSTR bstrFileName)
 
 	{
 		char _dbg[512];
-		sprintf(_dbg, "CVWOdb::CommitAs: bOpen=%d bPersist=%d bTemporary=%d db='%s' mapSize=%d\n",
+		_snprintf_s(_dbg, _TRUNCATE, "CVWOdb::CommitAs: bOpen=%d bPersist=%d bTemporary=%d db='%s' mapSize=%d\n",
 			m_bOpen, m_bPersist, m_bTemporary, (LPCSTR)m_strDb, m_mapIdToThing.GetCount());
 		OutputDebugStringA(_dbg);
 		printf("%s", _dbg); fflush(stdout);
@@ -924,7 +924,7 @@ STDMETHODIMP CVWOdb::CommitAs(BSTR bstrFileName)
 
 	{
 		char _dbg2[256];
-		sprintf(_dbg2, "CVWOdb::CommitAs: wrote stamp, looking up WORLD_OBJECT (id=%d) in map of %d objects\n", WORLD_OBJECT, m_mapIdToThing.GetCount());
+		sprintf_s(_dbg2, "CVWOdb::CommitAs: wrote stamp, looking up WORLD_OBJECT (id=%d) in map of %d objects\n", WORLD_OBJECT, m_mapIdToThing.GetCount());
 		OutputDebugStringA(_dbg2);
 		printf("%s", _dbg2); fflush(stdout);
 	}
@@ -1003,7 +1003,7 @@ ERROR_ENCOUNTERED_1:
 
 	{
 		char _dbg3[256];
-		sprintf(_dbg3, "CVWOdb::CommitAs: done, file pos=%lld\n", (long long)m_fileDb.GetPosition());
+		sprintf_s(_dbg3, "CVWOdb::CommitAs: done, file pos=%lld\n", (long long)m_fileDb.GetPosition());
 		OutputDebugStringA(_dbg3);
 		printf("%s", _dbg3); fflush(stdout);
 	}

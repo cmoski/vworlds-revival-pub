@@ -876,7 +876,7 @@ HRESULT AddWorldToRegistry(BSTR bstrGUID, BSTR bstrPath, BSTR bstrName)
 	// if temporary world, don't stick in registry
 	char szFName[_MAX_FNAME];
 
-	_splitpath(strPath, NULL, NULL, szFName, NULL);
+	_splitpath_s(strPath, NULL, 0, NULL, 0, szFName, _countof(szFName), NULL, 0);
 
 	if (szFName[0] == '~')
 		return S_OK;

@@ -668,7 +668,7 @@ void CTVListCtrl::DoneEditingModule(int iItem, CString strNewValue)
 		if (FAILED(hr = m_pThing->get_ID(&lID)))
 			goto exit;
 		
-		sprintf(buf, "%d", lID);
+		sprintf_s(buf, "%d", lID);
 		strObjId = buf;
 
 		strMethodText = "Sub " + cpld->m_strName + strObjId + "()" + char(13) + char(10)

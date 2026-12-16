@@ -401,7 +401,7 @@ void CFastCommConnection::OnErrorNoBuffers(SmartPtr<CConnection> &pThis)
 	if (pFastCommConnection)
 	{
 		char buff[200];
-		sprintf(buff, "CFastCommConnection::OnErrorNoBuffers: Disconnecting connection. m_pConnector = %x, lStatistics = %d, Time = %d\r\n", pFastCommConnection->m_pConnector, lStatistics, GetTickCount());
+		sprintf_s(buff, "CFastCommConnection::OnErrorNoBuffers: Disconnecting connection. m_pConnector = %p, lStatistics = %ld, Time = %lu\r\n", (void *)(CConnection *)pFastCommConnection->m_pConnector, lStatistics, GetTickCount());
 		OutputDebugString(buff);
 		// Got statistics from the connection, so I know its m_pConnector is OK.
 		// Don't want to call CFastCommConnection::Disconnect 'cause this is a FastComm

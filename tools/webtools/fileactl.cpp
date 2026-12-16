@@ -39,11 +39,11 @@ STDMETHODIMP CVWFileAccessTool::ReadFile(BSTR bstrFilename, BSTR* bstrFileText)
 			goto EXIT_OK;
 		}
 
-		strcpy(szFile, openFileDlg.m_ofn.lpstrFile);
+		strncpy_s(szFile, openFileDlg.m_ofn.lpstrFile, _TRUNCATE);
 	}
 	else
 	{
-		strcpy(szFile, (LPCTSTR) szString);
+		strncpy_s(szFile, (LPCTSTR) szString, _TRUNCATE);
 	}
 
 	hFile = CreateFile(szFile, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
@@ -98,11 +98,11 @@ STDMETHODIMP CVWFileAccessTool::WriteFile(BSTR bstrFilename, BSTR bstrFileText)
 			goto EXIT_OK;
 		}
 
-		strcpy(szFile, saveFileDlg.m_ofn.lpstrFile);
+		strncpy_s(szFile, saveFileDlg.m_ofn.lpstrFile, _TRUNCATE);
 	}
 	else
 	{
-		strcpy(szFile, (LPCTSTR) szString);
+		strncpy_s(szFile, (LPCTSTR) szString, _TRUNCATE);
 	}
 
 	hFile = CreateFile(szFile, GENERIC_WRITE, FILE_SHARE_READ, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
