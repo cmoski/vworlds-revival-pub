@@ -57,7 +57,9 @@ HRESULT CreateFrontBuffer(IDirectDraw *pDD, IDirect2DRM *pD2DRM, IDirectDrawSurf
 
 HRESULT CreateGraphicsTools(IWorld *pWorld, IDirectDraw **ppDD, IDirect2DRM **ppD2DRM, IDirect3DRM **ppD3DRM, IVWGeometryCache **ppVWGCache)
 {
-    // Get shared graphics tools from the world's tool map (created by vwmm)
+    // Get shared graphics tools from the world's tool map. The 3D view creates
+    // them (graphtls.h); this version only looks them up and leaves a pointer
+    // NULL when its tool is not there yet.
     if (!pWorld) return E_POINTER;
     HRESULT hr;
     CComPtr<IUnknown> pToolUnk;
@@ -952,6 +954,14 @@ HRESULT CVWSelfVwCtrl::HandleOnUserConnect(IThing* pthing, BOOL bFromClient)
 	// Create the graphics tools (if not already created) and put them into the world 
 	// if they haven't been already by another OCX, otherwise just get them from the world.
 	if (FAILED(hr = CreateGraphicsTools(m_pWorld, &m_pDD, &m_pD2DRM, NULL, NULL)))
+		goto ERROR_ENCOUNTERED;
+
+	// In this build CreateGraphicsTools only looks the tools up. The 3D view
+	// creates them (graphtls.h), so they are missing if it has not connected
+	// yet or could not create them. The Basic client connects its frames in no
+	// fixed order. Leave the self-view empty then, instead of calling through
+	// a NULL pointer below.
+	if (!m_pDD || !m_pD2DRM)
 		goto ERROR_ENCOUNTERED;
 
 	if (FAILED(hr = m_pWorld->get_Global(&pGlobal)))
